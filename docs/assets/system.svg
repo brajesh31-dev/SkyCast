@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 210" role="img" aria-labelledby="title desc">
+  <title id="title">SkyCast architecture</title>
+  <desc id="desc">Static hosting serves the browser. The browser calls OpenWeather and receives status and JSON.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5Z" fill="#295d7c"/></marker></defs>
+  <rect width="900" height="210" rx="16" fill="#edf7fb"/>
+  <path d="M220 106h128m204-13h128m0 37H552" stroke="#295d7c" stroke-width="3" marker-end="url(#a)"/>
+  <g fill="#123047"><rect x="30" y="76" width="190" height="68" rx="12"/><rect x="348" y="76" width="204" height="68" rx="12"/><rect x="680" y="76" width="190" height="68" rx="12"/></g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,sans-serif" font-size="19"><text x="125" y="116">Static host</text><text x="450" y="116">Browser</text><text x="775" y="116">OpenWeather</text></g>
+  <g fill="#123047" text-anchor="middle" font-family="Verdana,sans-serif" font-size="13"><text x="284" y="92">App files</text><text x="615" y="79">HTTPS GET</text><text x="615" y="152">Status and JSON</text></g>
+</svg>

@@ -1,0 +1,13 @@
+name = "skycast-weather-proxy"
+main = "worker.mjs"
+compatibility_date = "2026-12-05"
+workers_dev = true
+preview_urls = false
+
+[vars]
+SITE_ORIGIN = "https://brajesh31-dev.github.io"
+
+[[ratelimits]]
+name = "WEATHER_LIMIT"
+namespace_id = "1001"
+simple = { limit = 12, period = 60 }

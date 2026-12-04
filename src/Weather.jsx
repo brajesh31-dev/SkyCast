@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react'
 import './Weather.css'
+import openWeatherLogo from './assets/openweather-logo.png'
 
 const api ={
 
@@ -120,7 +121,11 @@ const Weather = () => {
 
                       <div className='weather'>
                         {weather.weather[0].main}
-                      </div>                     
+                      </div>
+                      <a className='weather-attribution' href='https://openweathermap.org/'>
+                          <img src={openWeatherLogo} alt='' width='72' height='31' />
+                          <span>Weather data provided by OpenWeather</span>
+                      </a>
                     </div>
                 </div>
             ): (' ')}

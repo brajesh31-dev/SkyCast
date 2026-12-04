@@ -194,7 +194,12 @@ If the browser responds with a missing city message without creating a request, 
 
 <!-- skycast-status:start -->
 
-Status is populated from GitHub when the scheduled workflow can run.
+| Signal | Latest recorded value |
+| --- | --- |
+| Stars / forks | 0 / 0 |
+| Technical Markdown files | 14 |
+| Validation | [success](https://github.com/brajesh31-dev/SkyCast/actions/runs/47401134826) at `d8e5135` |
+| Pages workflow | [success](https://github.com/brajesh31-dev/SkyCast/actions/runs/47401133830) at `d8e5135` |
 
 <!-- skycast-status:end -->
 

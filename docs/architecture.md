@@ -43,3 +43,22 @@ The original `App.css` and `index.css` are retained but have no import in the en
 The result starts as an empty object. A validated success updates the current weather and conditionally clears the city input. A disclosure-safe status region presents errors. A ref carries the request counter without causing re-renders. React state holds the key and response until the page reloads.
 
 The app has no route manager, database, provider proxy, job queue, or geolocation. See [application workflow](application-workflow.md) for the async lifecycle and [configuration](configuration.md) for Webpack inputs.
+
+## Application invariants
+
+| Invariant | Enforcement | Why it matters |
+| --- | --- | --- |
+| Keep one app mount | HTML root and `ReactDOM.createRoot` | Local and static builds enter the same component |
+| Preserve metric lookup | `units: 'metric'` in search | °C label matches the requested data |
+| Render after validation | Guard in the latest-request branch | Malformed replies do not reach object chains in JSX |
+| Prioritize newer requests | Ref checked after Fetch and JSON | Variable request timing does not overwrite newer results |
+| Keep no credential in the published bundle | Empty workflow configuration | Visitors use their own key and quota |
+| Attribute displayed provider data | Logo and credit in result block | Results remain connected to their source |
+
+### Implementation tradeoffs
+
+A browser-only lookup lets Pages publish without runtime infrastructure. It puts the request and credential in the browser, which is appropriate only for a credential the visitor is authorized to submit. A provider proxy would create a separate service and a different security model. No proxy exists in the current system.
+
+A short local state model fits a single search screen. Adding historic views, cross-page sharing, or cached provider data would change ownership of that state and require explicit review of privacy, data terms, and deployment.
+
+The inherited photos use CSS imports. The public favicon and preview are served directly because metadata must resolve before JS renders. Retain those placement assumptions when moving assets.

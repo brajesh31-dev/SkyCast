@@ -20,6 +20,7 @@ SkyCast looks up **current conditions** by city using OpenWeather. It shows the 
 - [Deploy on GitHub Pages](#deploy-on-github-pages)
 - [Privacy and credentials](#privacy-and-credentials)
 - [Help and limits](#help-and-limits)
+- [Local verification example](#a-complete-local-verification-example)
 - [Repository status](#repository-status)
 - [Maintainer and licensing](#maintainer-and-licensing)
 
@@ -140,6 +141,54 @@ See [privacy](PRIVACY.md) for the data inventory and [security](SECURITY.md) for
 | A daily forecast, offline mode, or geolocation is needed | See the [roadmap](ROADMAP.md) for proposed scope |
 
 Use [troubleshooting](TROUBLESHOOTING.md), the [FAQ](FAQ.md), or [support](SUPPORT.md). For classroom use, see the [project report](docs/project-report.md) and [presentation and viva guide](docs/viva-questions.md).
+
+## A complete local verification example
+
+Use a clean checkout or an unchanged existing worktree. These steps exercise installation, configuration, result rendering and the production artifact in order.
+
+| Step | Command or action | Evidence |
+| --- | --- | --- |
+| Install | `npm ci` | Lockfile applied without changing package versions |
+| Run | `npm start` | Local terminal reports the HTTP URL |
+| Prepare access | Enter a personal key if prompted | A key stays in the current page |
+| Search | Submit `London,GB` | The location response identifies London in GB |
+| Check units | Read the CSS class and temperature | Display is rounded Celsius and styling uses raw Celsius |
+| Check failure | Submit an invalid location | Status explains the city was not found |
+| Test | `npm test -- --watchAll=false --runInBand` | Mocked success, failure, stale reply and weekday coverage |
+| Compile | `npm run build` | Static assets under `build/` |
+| Check navigation | `node scripts/check-repository.js` | Internal references and code fences pass |
+| Verify published build | Follow [deployment](docs/deployment.md) | Canonical URLs and subpath assets respond over HTTPS |
+
+### Example response and interpretation
+
+The following fixture illustrates the four provider fields used by the component. It represents a test, with no claim about London's current conditions.
+
+```json
+{
+  "name": "London",
+  "sys": { "country": "GB" },
+  "main": { "temp": 18.1 },
+  "weather": [{ "main": "Clouds" }]
+}
+```
+
+The card shows London, GB and 18 °C. A warm photograph appears. The date comes from the browser device. The graphic beneath the card identifies OpenWeather, which supplies the displayed data.
+
+### Diagnose by boundary
+
+If the app shell loads, inspect the browser console only for sanitized error messages. The static host can serve the app while the weather API rejects a request. Conversely, a direct provider test can succeed while a misconfigured Pages bundle fails. Record both observations separately.
+
+If the browser responds with a missing city message without creating a request, check the search field and Enter key. If a request fails with 401, check key activation and access. When a successful response produces no card, verify the required fields and that a newer search did not supersede the response. Keep raw query URLs out of issue attachments.
+
+### Maintenance and publication objectives
+
+- Keep the original single-page experience reproducible from a clean npm install.
+- Validate every change to the provider request with mocked evidence and a live sample when credentials permit.
+- Ship a static artifact without an embedded key.
+- Use the final deployment run and commit to anchor screenshots, smoke checks and future rollback.
+- Preserve original attribution and separate the scope of newly licensed work.
+
+[Contributor guidance](CONTRIBUTING.md) covers expected evidence. [Project handoff](PROJECT_HANDOFF.md) explains how to keep the build and docs current.
 
 ## Repository status
 

@@ -210,5 +210,3 @@ Brajesh Kumar maintains SkyCast. The [profile repository](https://github.com/bra
 SkyCast © 2026 · Maintained by Brajesh Kumar
 
 Made with 💛 by brajesh31-dev
-
-See [shared weather key setup](proxy/README.md) to deploy the optional proxy.

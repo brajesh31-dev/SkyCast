@@ -13,6 +13,7 @@ const Weather = () => {
     const[query,setQuery] = useState('');
     const [weather,setWeather] = useState({});
 
+    const proxyUrl = process.env.REACT_APP_WEATHER_PROXY_URL;
     const configuredKey = process.env.REACT_APP_OPENWEATHER_API_KEY;
     const [personalKey, setPersonalKey] = useState('');
     const [error, setError] = useState('');
@@ -25,15 +26,20 @@ const Weather = () => {
         const key = (configuredKey || personalKey).trim();
         const currentRequest = ++request.current;
 
-        if (!city || !key) {
+        if (!city || (!proxyUrl && !key)) {
             setError(city ? 'Enter an OpenWeather API key.' : 'Enter a city name.');
             return;
         }
 
         setError('');
-        const params = new URLSearchParams({ q: city, units: 'metric', appid: key });
+        const params = new URLSearchParams({ q: city });
+        const endpoint = proxyUrl || api.base + 'weather';
+        if (!proxyUrl) {
+            params.set('units', 'metric');
+            params.set('appid', key);
+        }
         try {
-            const response = await fetch(api.base + 'weather?' + params);
+            const response = await fetch(endpoint + '?' + params);
             if (currentRequest !== request.current) return;
             if (!response.ok) {
                 const messages = {
@@ -90,7 +96,7 @@ const Weather = () => {
                 value={query}
                 onChange={e => setQuery(e.target.value)}
                 onKeyDown={search}/>
-                {!configuredKey && (
+                {!proxyUrl && !configuredKey && (
                     <label className='api-key'>
                         OpenWeather API key
                         <input type='password' autoComplete='off' value={personalKey}

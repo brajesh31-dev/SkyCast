@@ -1,0 +1,29 @@
+name: Feature request
+description: Propose a change to the city-weather experience or repository.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Describe the user problem and what happens with the current app.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details and evidence
+      description: Explain expected behavior, acceptance criteria, and any effect on the OpenWeather endpoint, key handling, or original UI.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Commit or Pages URL and environment
+      placeholder: Commit SHA, OS, browser and Node version where relevant
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Report preparation
+      options:
+        - label: I removed API keys, private information, and raw request URLs.
+          required: true

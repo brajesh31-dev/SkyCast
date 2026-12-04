@@ -1,0 +1,4 @@
+SkyCast © 2026 · Maintained by Brajesh Kumar
+Made with 💛 by brajesh31-dev
+GitHub: https://github.com/brajesh31-dev
+Weather data: OpenWeather

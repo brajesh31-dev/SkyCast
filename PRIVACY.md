@@ -24,5 +24,3 @@ The app has no analytics instrument, account database, cookies set by its own co
 - Review browser password manager and extension settings separately.
 
 See [security](SECURITY.md) and [the API contract](docs/weather-api.md) for the credential and data flow.
-
-When shared-key mode is enabled, SkyCast sends the submitted city through its Cloudflare Worker to OpenWeather. The Worker keeps the provider key on the server and uses the connecting IP for rate limiting.

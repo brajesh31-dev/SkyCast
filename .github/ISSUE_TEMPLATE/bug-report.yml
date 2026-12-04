@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a reproducible problem in the weather application.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Describe the observed and expected result. Include exact city input if public, whether the key field was present, and the sanitized error message.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details and evidence
+      description: List keyboard or pointer actions in order. State whether Fetch was live or mocked, and supply the status when relevant.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Commit or Pages URL and environment
+      placeholder: Commit SHA, OS, browser and Node version where relevant
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Report preparation
+      options:
+        - label: I removed API keys, private information, and raw request URLs.
+          required: true

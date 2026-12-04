@@ -116,3 +116,19 @@ test('uses Sunday as day zero when rendering the browser date', async () => {
         jest.useRealTimers();
     }
 });
+
+test('shared-key lookups send only the city to the configured proxy', async () => {
+    const previous = process.env.REACT_APP_WEATHER_PROXY_URL;
+    process.env.REACT_APP_WEATHER_PROXY_URL = 'https://proxy.example/weather';
+    try {
+        act(() => root.render(<Weather />));
+        expect(container.querySelector('input[type=password]')).toBeNull();
+        global.fetch.mockResolvedValue({ ok: true, json: async () => report });
+        await search('New Delhi,IN');
+        expect(global.fetch).toHaveBeenCalledWith('https://proxy.example/weather?q=New+Delhi%2CIN');
+        expect(container.querySelector('.temp').textContent).toBe('15°C');
+    } finally {
+        if (previous === undefined) delete process.env.REACT_APP_WEATHER_PROXY_URL;
+        else process.env.REACT_APP_WEATHER_PROXY_URL = previous;
+    }
+});

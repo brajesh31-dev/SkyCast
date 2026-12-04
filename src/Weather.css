@@ -130,3 +130,21 @@ main{
         transition: none;
     }
 }
+
+.weather-attribution {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.25rem 0.75rem;
+    background: #123047;
+    color: #fff;
+    font-size: 0.875rem;
+    border-radius: 0.5rem;
+}
+
+.weather-attribution img {
+    object-fit: contain;
+}

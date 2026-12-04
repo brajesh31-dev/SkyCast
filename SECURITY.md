@@ -41,3 +41,22 @@ The original snapshot contained a literal key. Any retained private snapshot con
 Run the [test matrix](docs/testing.md), inspect the dependency audit and confirm the Pages artifact prompts for the visitor key. Never use a GitHub secret to embed a shared key in browser JavaScript. HTTPS protects transport and CORS controls response access. Both leave the key visible to the authorized browser and service.
 
 See [privacy](PRIVACY.md), [API details](docs/weather-api.md), and [deployment](docs/deployment.md).
+
+## Evidence and traceability
+
+| Evidence item | Safe to share | Remove before sharing |
+| --- | --- | --- |
+| Provider response | Status, response time, city example and presence of expected fields | Full query URL, key and private city |
+| Build log | Workflow run, commit, failed step and artifact name | Environment dumps, authorization headers |
+| Browser screenshot | Status region and public example | Password autofill or DevTools request details |
+| Dependency report | Package name, advisory identifier and dependency chain | Unrelated machine or account identifiers |
+
+### Evaluate dependency findings
+
+1. Identify the affected version in the lockfile and the direct package that brings it into the tree.
+2. Determine where the package runs. Separate tooling that runs at build time from code shipped to browsers.
+3. Check the upstream advisory and candidate update.
+4. Run the baseline and candidate through CI, local preview and representative browser tests.
+5. Publish a focused update with the affected scope and evidence.
+
+An audit finding does not by itself establish that the deployed static site exhibits the affected behavior. A successful deploy does not resolve inherited audit findings. The current dependency tree remains unchanged apart from package name metadata.

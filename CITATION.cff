@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: Cite SkyCast using the repository URL and the commit inspected.
+title: SkyCast
+type: software
+authors:
+  - name: SkyCast contributors
+contact:
+  - family-names: Kumar
+    given-names: Brajesh
+repository-code: https://github.com/brajesh31-dev/SkyCast
+url: https://brajesh31-dev.github.io/SkyCast/
+abstract: React browser application for city-based current weather lookups through OpenWeather.

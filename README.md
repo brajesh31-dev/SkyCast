@@ -198,8 +198,8 @@ If the browser responds with a missing city message without creating a request, 
 | --- | --- |
 | Stars / forks | 0 / 0 |
 | Technical Markdown files | 14 |
-| Validation | [success](https://github.com/brajesh31-dev/SkyCast/actions/runs/47401134826) at `d8e5135` |
-| Pages workflow | [success](https://github.com/brajesh31-dev/SkyCast/actions/runs/47401133830) at `d8e5135` |
+| Validation | [success](https://github.com/brajesh31-dev/SkyCast/actions/runs/47402917038) at `74302ce` |
+| Pages workflow | [success](https://github.com/brajesh31-dev/SkyCast/actions/runs/47402917001) at `74302ce` |
 
 <!-- skycast-status:end -->
 

@@ -1,6 +1,6 @@
 # GitHub Pages deployment
 
-SkyCast deploys as static HTML, JavaScript, CSS and images at the project prefix `/SkyCast/`. The workflow publishes `build/` using the GitHub Pages artifact and environment. A Page with working static assets can serve visitors before they supply their individual OpenWeather credentials.
+SkyCast deploys as static HTML, JavaScript, CSS and images at the project prefix `/SkyCast/`. The workflow checks the lockfile for high and critical npm advisories before it tests, builds, and publishes `build/` using the GitHub Pages artifact and environment. A Page with working static assets can serve visitors before they supply their individual OpenWeather credentials.
 
 ## Contents
 

@@ -35,6 +35,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Reject high or critical dependency advisories
+        run: npm audit --audit-level=high
       - run: npm test -- --watchAll=false --runInBand
       - run: npm run build
       - run: node scripts/check-repository.js --build

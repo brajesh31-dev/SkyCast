@@ -13,11 +13,11 @@ SkyCast uses three workflows. Each workflow has a distinct trigger and trust bou
 
 | Workflow | Trigger | Evidence |
 | --- | --- | --- |
-| `ci.yml` | Push to main except README-only changes, PR, manual | Jest, build-time ESLint, local Markdown link/fence checks, asset checks, npm audit report |
+| `ci.yml` | Push to main except README-only changes, PR, manual | Jest, build-time ESLint, local Markdown link/fence checks, asset checks, high/critical dependency audit |
 | `deploy-pages.yml` | Main push affecting shipped files or build scripts, manual | Tests, production build, Pages artifact, deployment and HTTP health checks |
 | `readme-update.yml` | 03:30 UTC, 15:30 UTC, manual on main | Snapshot of repository counts, technical doc count, latest completed CI and Pages runs |
 
-The dependency audit is advisory because existing advisories need separate remediation. Inspect its step logs even when the job concludes successfully. The Pages workflow runs tests itself so that manually dispatched deployments still validate the commit they ship.
+The dependency audit fails CI on high or critical npm findings. Inspect its full output for lower-severity findings rather than treating a green gate as an advisory-free lockfile. The Pages workflow runs tests itself so that manually dispatched deployments still validate the commit they ship.
 
 ## README status refresh
 

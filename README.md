@@ -107,7 +107,7 @@ node scripts/check-repository.js
 npm audit --audit-level=high
 ```
 
-Mocked tests cover metric and city encoding, missing credentials, provider status messages, a rejected request, and incomplete JSON. The dependency audit reports the inherited dependency tree and can return a failing exit code for existing findings. Resolve findings deliberately against the lockfile and validate production behavior after dependency changes.
+Mocked tests cover metric and city encoding, missing credentials, provider status messages, a rejected request, and incomplete JSON. CI rejects high and critical npm audit findings. Review the full lockfile report for other findings and validate production behavior after dependency changes. For help interpreting a result or rebuilding the Pages artifact, see [testing and release evidence](docs/testing.md) and [deployment](docs/deployment.md).
 
 Use the [testing guide](docs/testing.md) for manual checks that require a browser, including keyboard focus, narrow viewports, and inspecting a live provider response. When filing evidence, redact the full request URL because it carries the key.
 

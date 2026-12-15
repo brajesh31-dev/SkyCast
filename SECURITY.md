@@ -59,4 +59,4 @@ See [privacy](PRIVACY.md), [API details](docs/weather-api.md), and [deployment](
 4. Run the baseline and candidate through CI, local preview and representative browser tests.
 5. Publish a focused update with the affected scope and evidence.
 
-An audit finding does not by itself establish that the deployed static site exhibits the affected behavior. A successful deploy does not resolve inherited audit findings. The current dependency tree remains unchanged apart from package name metadata.
+An audit finding does not by itself establish that the deployed static site exhibits the affected behavior. A successful deploy does not resolve inherited audit findings. Dependency maintenance removes tooling only after validating that the checked-in site does not use it. For example, the legacy service-worker bundler had no worker source or registration, and the build statistics command uses the existing JSON utility instead of a dedicated serializer. The npm audit gate stops on high and critical results; lower-severity tooling findings remain reviewable in the audit output.
